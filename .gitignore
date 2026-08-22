@@ -1,0 +1,58 @@
+# ==============================
+# MYSPHYRO - secrets / credentials
+# ==============================
+.env
+.env.*
+!.env.example
+**/.env
+**/.env.*
+!**/.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.crt
+*.cer
+secrets/
+credentials/
+service-account*.json
+*service_role*.txt
+*api_key*.txt
+
+# Python
+.venv/
+venv/
+**/__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Node / Vite
+node_modules/
+**/node_modules/
+dist/
+**/dist/
+.vite/
+
+# Logs / temporary
+*.log
+logs/
+tmp/
+temp/
+*.tmp
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Local databases / generated ML artifacts
+*.sqlite
+*.sqlite3
+*.db
+*.joblib
+*.pkl
