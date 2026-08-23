@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import logoImage from './logo.png';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -223,10 +224,19 @@ function usePersistentState() {
 }
 
 function Logo({ compact = false }) {
-  return <div className={`brand ${compact ? 'brand-compact' : ''}`}>
-    <div className="logo-mark" aria-hidden="true"><span className="logo-layer layer-a"/><span className="logo-layer layer-b"/><span className="logo-layer layer-c"/><span className="logo-m">M</span></div>
-    {!compact && <div><strong>MYSPHYRO</strong><small>EVERYTHING. TOGETHER.</small></div>}
-  </div>;
+  return (
+    <div className={`brand ${compact ? 'brand-compact' : ''}`}>
+      <div className="logo-image-wrap">
+        <img src={logoImage} alt="MYSPHYRO" className="brand-logo-image" />
+      </div>
+      {!compact && (
+        <div>
+          <strong>MYSPHYRO</strong>
+          <small>EVERYTHING. TOGETHER.</small>
+        </div>
+      )}
+    </div>
+  );
 }
 
 function MagneticButton({ children, className = '', onClick, type = 'button', disabled = false }) {
@@ -265,7 +275,7 @@ function Landing({ onLogin, onDemo }) {
   return <div ref={root} className="landing-page"><div className="ambient ambient-a"/><div className="ambient ambient-b"/>
     <header className="site-nav"><div className="nav-reveal"><Logo compact/></div><nav className="nav-links"><button className="nav-reveal" onClick={()=>scrollTo('features')}>Features</button><button className="nav-reveal" onClick={()=>scrollTo('how')}>How it works</button><button className="nav-reveal" onClick={()=>scrollTo('features')}>About</button></nav><div className="nav-actions nav-reveal"><button className="ghost" onClick={onLogin}>Sign in</button><MagneticButton className="primary" onClick={onDemo}>Open demo ↗</MagneticButton></div></header>
     <main><section className="hero section-wrap"><div className="hero-copy-wrap"><div className="hero-kicker"><span className="pulse-dot"/> AI-POWERED PERSONAL LIFE OPERATING SYSTEM</div><h1 className="hero-title"><span className="line">Your whole world.</span><span className="line accent-line">In one flow.</span></h1><p className="hero-copy">College, productivity, money, documents, personal goals, growth, savings and an intelligent voice assistant — connected by one calm command center.</p><div className="hero-actions"><MagneticButton className="primary large" onClick={onDemo}>Explore MYSPHYRO →</MagneticButton><button className="text-button" onClick={()=>scrollTo('features')}>See modules ↓</button></div><div className="hero-stats"><div className="hero-stat"><strong>8</strong><span>connected modules</span></div><div className="hero-stat"><strong>1</strong><span>context layer</span></div><div className="hero-stat"><strong>AI</strong><span>decision engine</span></div></div></div>
-      <div className="hero-visual"><div ref={orbit} className="hero-orbit"><div className="orbit-ring ring-1"/><div className="orbit-ring ring-2"/><div className="orbit-ring ring-3"/><div className="orb-core"><Logo compact/><div className="orb-caption">SMART DASHBOARD</div></div></div><div className="float-card fc-a"><span>✦</span><div><small>AI PRIORITY</small><strong>3 actions today</strong></div></div><div className="float-card fc-b"><span>₹</span><div><small>BUDGET</small><strong>{money(6491)} left</strong></div></div><div className="float-card fc-c"><span>↗</span><div><small>CONSISTENCY</small><strong>82% this week</strong></div></div><div className="float-card fc-d"><span>🎙</span><div><small>VOICE</small><strong>Ready to assist</strong></div></div></div></section>
+      <div className="hero-visual"><div ref={orbit} className="hero-orbit"><div className="orbit-ring ring-1"/><div className="orbit-ring ring-2"/><div className="orbit-ring ring-3"/><div className="orb-core"><img src={logoImage} alt="MYSPHYRO logo" className="hero-center-logo" /></div></div><div className="float-card fc-a"><span>✦</span><div><small>AI PRIORITY</small><strong>3 actions today</strong></div></div><div className="float-card fc-b"><span>₹</span><div><small>BUDGET</small><strong>{money(6491)} left</strong></div></div><div className="float-card fc-c"><span>↗</span><div><small>CONSISTENCY</small><strong>82% this week</strong></div></div><div className="float-card fc-d"><span>🎙</span><div><small>VOICE</small><strong>Ready to assist</strong></div></div></div></section>
       <section id="features" className="section-wrap section-pad"><div className="section-head reveal"><span>YOUR SPHERE</span><h2>Everything in the architecture.<br/><em>In the same sequence.</em></h2><p>Each area is usable on its own, but their real power comes from shared context and connected actions.</p></div><div className="feature-grid feature-grid-4">{moduleCards.map(f=><article className="feature-card reveal" key={f[0]}><span className="feature-no">{f[0]}</span><div className="feature-icon">{f[3]}</div><h3>{f[1]}</h3><p>{f[2]}</p><span className="learn">Connected <b>→</b></span></article>)}</div></section>
       <section id="how" className="section-wrap section-pad"><div className="flow-card reveal"><div><span className="eyebrow">HOW IT THINKS</span><h2>One input.<br/><em>Context → decision → action.</em></h2><p>A notice, task, expense or voice command enters the same pipeline, gains context, and becomes a useful action across MYSPHYRO.</p></div><div className="flow-diagram"><div className="flow-node large">INPUT · TEXT / VOICE / FILE</div><div className="flow-arrow">↓</div><div className="flow-row"><div className="flow-node">Clean</div><div className="flow-node">Categorize</div><div className="flow-node">Extract</div><div className="flow-node">Context</div></div><div className="flow-arrow">↓</div><div className="flow-node success">AI / ML → DECISION → ACTION ✦</div></div></div></section>
 
